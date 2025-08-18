@@ -34,7 +34,6 @@ const CartPage = ({
               padding: 12,
             }}
           >
-            {/* Product Thumbnail */}
             <img
               src={item.thumbnail}
               alt={item.title}
@@ -46,13 +45,11 @@ const CartPage = ({
               }}
             />
 
-            {/* Title + Price */}
             <div>
               <div style={{ fontWeight: 600 }}>{item.title}</div>
               <div>${item.price}</div>
             </div>
 
-            {/* Quantity Controls */}
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <button
                 onClick={() => decrementQty(item.id)}
@@ -64,12 +61,10 @@ const CartPage = ({
               <button onClick={() => incrementQty(item.id)}>+</button>
             </div>
 
-            {/* Subtotal */}
             <div style={{ minWidth: 80, textAlign: "right" }}>
               ${(item.price * item.qty).toFixed(2)}
             </div>
 
-            {/* Remove Button */}
             <div>
               <button onClick={() => removeFromCart(item.id)}>Remove</button>
             </div>
@@ -77,7 +72,6 @@ const CartPage = ({
         ))}
       </div>
 
-      {/* Total + Clear Cart */}
       <div
         style={{
           marginTop: 16,

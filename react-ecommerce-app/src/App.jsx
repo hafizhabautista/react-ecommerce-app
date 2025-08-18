@@ -1,61 +1,64 @@
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import { useState } from "react";
-
-import "./App.css";
 
 import ProductContainer from "./components/ProductContainer/ProductContainer";
-import CartItem from "./components/CartItem/CartItem";
-import ProductDetail from "./components/ProductDetail/ProductDetail";
 import CartPage from "./components/CartPage/CartPage";
+import ProductDetail from "./components/ProductDetail/ProductDetail";
+import "./App.css";
 
-const App = () => {
-  const [cart, setCart] = useState([]);
+function App() {
+  const [cart, setCart] = useState(() => {
+    const savedCart = localStorage.getItem("cart");
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
 
-  const addToCart = (item) => {
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
+
+  const addToCart = (product) => {
     setCart((prev) => {
-      const found = prev.find((p) => p.id === item.id);
-      if (found) {
-        return prev.map((p) =>
-          p.id === item.id ? { ...p, qty: p.qty + 1 } : p
+      const exists = prev.find((item) => item.id === product.id);
+      if (exists) {
+        return prev.map((item) =>
+          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
         );
       }
-      return [...prev, { ...item, qty: 1 }];
+      return [...prev, { ...product, qty: 1 }];
     });
   };
 
-  const incrementQty = (id) =>
+  const incrementQty = (id) => {
     setCart((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, qty: p.qty + 1 } : p))
+      prev.map((item) =>
+        item.id === id ? { ...item, qty: item.qty + 1 } : item
+      )
     );
+  };
 
-  const decrementQty = (id) =>
+  const decrementQty = (id) => {
     setCart((prev) =>
-      prev.flatMap((p) => {
-        if (p.id !== id) return [p];
-        const next = p.qty - 1;
-        return next > 0 ? [{ ...p, qty: next }] : [];
-      })
+      prev.map((item) =>
+        item.id === id && item.qty > 1 ? { ...item, qty: item.qty - 1 } : item
+      )
     );
+  };
 
-  const removeFromCart = (id) =>
-    setCart((prev) => prev.filter((p) => p.id !== id));
+  const removeFromCart = (id) => {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+  };
 
   const clearCart = () => setCart([]);
 
-  const itemCount = cart.reduce((total, item) => total + item.qty, 0);
-
   return (
     <Router>
-      <nav
-        style={{
-          display: "flex",
-          gap: 16,
-          padding: 12,
-          borderBottom: "1px solid #eee",
-        }}
-      >
-        <Link to="/">Products</Link>
-        <Link to="/cart">Cart ({itemCount})</Link>
+      <nav className="navbar">
+        <Link to="/" className="nav-link">
+          Products
+        </Link>
+        <Link to="/cart" className="nav-link">
+          View Cart ({cart.reduce((total, item) => total + item.qty, 0)})
+        </Link>
       </nav>
 
       <Routes>
@@ -79,6 +82,6 @@ const App = () => {
       </Routes>
     </Router>
   );
-};
+}
 
 export default App;

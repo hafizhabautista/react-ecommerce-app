@@ -1,51 +1,42 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
-const API_URL = "https://dummyjson.com/products";
-
-const ProductDetail = ({ addToCart }) => {
+const ProductDetails = ({ addToCart }) => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API_URL}/${id}`)
+    fetch(`https://dummyjson.com/products/${id}`)
       .then((res) => res.json())
-      .then((result) => {
-        setProduct(result);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+      .then((data) => setProduct(data));
   }, [id]);
 
-  const addCartHandler = () => {
-    if (!product) return;
-    addToCart({ id: product.id, title: product.title, price: product.price });
-  };
-
-  if (loading) return <p>Loading...</p>;
-  if (!product) return <p>Product not found</p>;
+  if (!product) return <p>Loading...</p>;
 
   return (
-    <div style={{ display: "flex", gap: "2rem", padding: "1rem" }}>
-      <div>
-        <img
-          src={product.thumbnail}
-          alt={product.title}
-          style={{ maxWidth: "300px" }}
-        />
-      </div>
-      <div>
-        <h2>{product.title}</h2>
-        <p>{product.description}</p>
-        <h3>${product.price}</h3>
-        <button onClick={addCartHandler}>Add to Cart</button>
-        <br />
-        <button onClick={() => navigate("/")}>Back to Products</button>
-      </div>
+    <div style={{ padding: "20px" }}>
+      <h2>{product.title}</h2>
+      <img
+        src={product.thumbnail}
+        alt={product.title}
+        style={{ width: "200px", borderRadius: "8px" }}
+      />
+      <p>{product.description}</p>
+      <h3>${product.price}</h3>
+      <button
+        onClick={() =>
+          addToCart({
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            thumbnail: product.thumbnail,
+          })
+        }
+      >
+        Add to Cart
+      </button>
     </div>
   );
 };
 
-export default ProductDetail;
+export default ProductDetails;

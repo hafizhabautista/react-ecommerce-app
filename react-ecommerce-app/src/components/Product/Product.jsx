@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import "./Product.css";
 
 const Product = ({ id, title, description, price, thumbnail, addToCart }) => {
   const navigate = useNavigate();
@@ -9,16 +10,19 @@ const Product = ({ id, title, description, price, thumbnail, addToCart }) => {
   };
 
   return (
-    <div onClick={() => navigate(`/products/${id}`)}>
-      <div>
-        <img src={thumbnail} alt={`${title} ${description}`} />
+    <div className="product-card" onClick={() => navigate(`/products/${id}`)}>
+      <div className="product-image">
+        <img src={thumbnail} alt={title} />
       </div>
-      <div>
-        <h2>{title}</h2>
-        <p>{description}</p>
-        <h3>{price}</h3>
 
-        <button onClick={addCartHandler}>Add to Cart</button>
+      <div className="product-info">
+        <h2 className="product-title">{title}</h2>
+        <p className="product-description">{description}</p>
+        <h3 className="product-price">${price}</h3>
+
+        <button className="add-to-cart-btn" onClick={addCartHandler}>
+          Add to Cart
+        </button>
       </div>
     </div>
   );
