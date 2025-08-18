@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-const ProductDetails = ({ addToCart }) => {
+const ProductDetail = ({ addToCart }) => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
 
@@ -39,4 +39,4 @@ const ProductDetails = ({ addToCart }) => {
   );
 };
 
-export default ProductDetails;
+export default ProductDetail;
