@@ -1,0 +1,51 @@
+.banner {
+  background: linear-gradient(to right, #96ab79, #354d14);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 0 0 12px 12px;
+}
+
+.banner-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.banner-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+}
+
+.banner-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #c0ab5f;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.banner-btn:hover {
+  background: #9e8c4c;
+}
+
+@media (max-width: 768px) {
+  .banner-title {
+    font-size: 28px;
+  }
+  .banner-subtitle {
+    font-size: 16px;
+  }
+  .banner {
+    padding: 40px 15px;
+  }
+}

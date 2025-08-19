@@ -3,22 +3,3 @@
   margin: 0;
   box-sizing: border-box;
 }
-
-.navbar {
-  background: #2c3e50;
-  padding: 12px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.nav-link {
-  color: white;
-  text-decoration: none;
-  font-weight: 600;
-  margin-left: 20px;
-}
-
-.nav-link:hover {
-  text-decoration: underline;
-}

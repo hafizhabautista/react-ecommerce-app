@@ -4,9 +4,16 @@ import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import ProductContainer from "./components/ProductContainer/ProductContainer";
 import CartPage from "./components/CartPage/CartPage";
 import ProductDetail from "./components/ProductDetail/ProductDetail";
+import Navbar from "./components/Navbar/Navbar";
+import Banner from "./components/Banner/Banner";
+import CategorySection from "./components/CategorySection/CategorySection";
 import "./App.css";
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("cart");
     return savedCart ? JSON.parse(savedCart) : [];
@@ -52,17 +59,30 @@ function App() {
 
   return (
     <Router>
-      <nav className="navbar">
-        <Link to="/" className="nav-link">
-          Products
-        </Link>
-        <Link to="/cart" className="nav-link">
-          View Cart ({cart.reduce((total, item) => total + item.qty, 0)})
-        </Link>
-      </nav>
+      <Navbar
+        cart={cart}
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+      />
 
       <Routes>
-        <Route path="/" element={<ProductContainer addToCart={addToCart} />} />
+        <Route
+          path="/"
+          element={
+            <>
+              <Banner />
+
+              <CategorySection setSelectedCategory={setSelectedCategory} />
+
+              <ProductContainer
+                addToCart={addToCart}
+                searchTerm={searchTerm}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+              />
+            </>
+          }
+        />
         <Route
           path="/products/:id"
           element={<ProductDetail addToCart={addToCart} />}

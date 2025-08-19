@@ -1,0 +1,39 @@
+.category-section {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.category-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.category-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.category-card {
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.category-card:hover {
+  transform: scale(1.1);
+}
+
+.category-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #eee;
+}
+
+.category-card p {
+  margin-top: 10px;
+  font-size: 1rem;
+}

@@ -4,31 +4,25 @@ import "./ProductContainer.css";
 
 const API_URL = "https://dummyjson.com/products";
 
-const ProductContainer = ({ addToCart }) => {
+const ProductContainer = ({
+  addToCart,
+  searchTerm,
+  selectedCategory,
+  setSelectedCategory,
+}) => {
   const [products, setProducts] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
   const [categories, setCategories] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("all");
   const [sortOption, setSortOption] = useState("default");
 
-  useEffect(() => {
-    fetch(API_URL)
-      .then((res) => res.json())
-      .then((result) => {
-        console.log("Products fetched:", result);
-        setProducts(result.products || []);
-      });
-  }, []);
-
+  // fetch categories
   useEffect(() => {
     fetch("https://dummyjson.com/products/categories")
       .then((res) => res.json())
-      .then((data) => {
-        console.log("Categories fetched:", data);
-        setCategories(data);
-      });
+      .then((data) => setCategories(data))
+      .catch((err) => console.error("Error fetching categories:", err));
   }, []);
 
+  // fetch products based on selected category
   useEffect(() => {
     if (selectedCategory === "all") {
       fetch(API_URL)
@@ -37,23 +31,15 @@ const ProductContainer = ({ addToCart }) => {
     } else {
       fetch(`https://dummyjson.com/products/category/${selectedCategory}`)
         .then((res) => res.json())
-        .then((result) => {
-          console.log(`Products in ${selectedCategory}:`, result);
-          setProducts(result.products || []);
-        });
+        .then((result) => setProducts(result.products || []));
     }
   }, [selectedCategory]);
 
+  // filtering + sorting
   const filteredProducts = products
-    .filter((product) => {
-      const matchesSearch = product.title
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
-      const matchesCategory =
-        selectedCategory === "all" ||
-        product.category.toLowerCase() === selectedCategory.toLowerCase();
-      return matchesSearch && matchesCategory;
-    })
+    .filter((product) =>
+      product.title.toLowerCase().includes(searchTerm.toLowerCase())
+    )
     .sort((a, b) => {
       if (sortOption === "priceLowHigh") return a.price - b.price;
       if (sortOption === "priceHighLow") return b.price - a.price;
@@ -66,14 +52,7 @@ const ProductContainer = ({ addToCart }) => {
     <div className="product-container">
       <h1 className="product-heading">Products</h1>
 
-      <input
-        type="text"
-        placeholder="Search Products"
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        className="search-bar"
-      />
-
+      {/* Category Dropdown */}
       <select
         value={selectedCategory}
         onChange={(e) => setSelectedCategory(e.target.value)}
@@ -87,6 +66,7 @@ const ProductContainer = ({ addToCart }) => {
         ))}
       </select>
 
+      {/* Sort Dropdown */}
       <select
         value={sortOption}
         onChange={(e) => setSortOption(e.target.value)}
@@ -99,6 +79,7 @@ const ProductContainer = ({ addToCart }) => {
         <option value="titleZA">Title: Z - A</option>
       </select>
 
+      {/* Product Grid */}
       <div className="product-grid">
         {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
