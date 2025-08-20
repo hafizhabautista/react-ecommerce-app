@@ -43,7 +43,7 @@ const CategorySection = ({ setSelectedCategory }) => {
 
   return (
     <div className="category-section">
-      <h2 className="category-title">Shop By Category</h2>
+      <h2 className="category-title">Featured Categories</h2>
       <div className="category-grid">
         {featuredCategories.map((cat) => (
           <div

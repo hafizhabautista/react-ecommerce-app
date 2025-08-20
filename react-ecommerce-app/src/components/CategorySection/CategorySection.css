@@ -4,8 +4,11 @@
 }
 
 .category-section h2 {
-  font-size: 1.8rem;
+  font-size: 28px;
+  font-weight: 700;
   margin-bottom: 20px;
+  text-align: center;
+  color: #2c3e50;
 }
 
 .category-grid {

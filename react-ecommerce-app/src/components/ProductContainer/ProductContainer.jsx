@@ -14,7 +14,6 @@ const ProductContainer = ({
   const [categories, setCategories] = useState([]);
   const [sortOption, setSortOption] = useState("default");
 
-  // fetch categories
   useEffect(() => {
     fetch("https://dummyjson.com/products/categories")
       .then((res) => res.json())
@@ -22,7 +21,6 @@ const ProductContainer = ({
       .catch((err) => console.error("Error fetching categories:", err));
   }, []);
 
-  // fetch products based on selected category
   useEffect(() => {
     if (selectedCategory === "all") {
       fetch(API_URL)
@@ -35,7 +33,6 @@ const ProductContainer = ({
     }
   }, [selectedCategory]);
 
-  // filtering + sorting
   const filteredProducts = products
     .filter((product) =>
       product.title.toLowerCase().includes(searchTerm.toLowerCase())
@@ -52,34 +49,33 @@ const ProductContainer = ({
     <div className="product-container">
       <h1 className="product-heading">Products</h1>
 
-      {/* Category Dropdown */}
-      <select
-        value={selectedCategory}
-        onChange={(e) => setSelectedCategory(e.target.value)}
-        className="category-dropdown"
-      >
-        <option value="all">All Categories</option>
-        {categories.map((cat, idx) => (
-          <option key={idx} value={cat.slug}>
-            {cat.name}
-          </option>
-        ))}
-      </select>
+      <div className="filter-bar">
+        <select
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className="category-dropdown"
+        >
+          <option value="all">All Categories</option>
+          {categories.map((cat, idx) => (
+            <option key={idx} value={cat.slug || cat}>
+              {cat.name || cat}
+            </option>
+          ))}
+        </select>
 
-      {/* Sort Dropdown */}
-      <select
-        value={sortOption}
-        onChange={(e) => setSortOption(e.target.value)}
-        className="sort-dropdown"
-      >
-        <option value="default">Sort By</option>
-        <option value="priceLowHigh">Price: Low to High</option>
-        <option value="priceHighLow">Price: High to Low</option>
-        <option value="titleAZ">Title: A - Z</option>
-        <option value="titleZA">Title: Z - A</option>
-      </select>
+        <select
+          value={sortOption}
+          onChange={(e) => setSortOption(e.target.value)}
+          className="sort-dropdown"
+        >
+          <option value="default">Sort By</option>
+          <option value="priceLowHigh">Price: Low to High</option>
+          <option value="priceHighLow">Price: High to Low</option>
+          <option value="titleAZ">Title: A - Z</option>
+          <option value="titleZA">Title: Z - A</option>
+        </select>
+      </div>
 
-      {/* Product Grid */}
       <div className="product-grid">
         {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
@@ -88,7 +84,6 @@ const ProductContainer = ({
               thumbnail={product.thumbnail}
               id={product.id}
               price={product.price}
-              description={product.description}
               title={product.title}
               addToCart={addToCart}
             />

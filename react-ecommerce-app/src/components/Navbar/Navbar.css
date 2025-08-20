@@ -3,36 +3,160 @@
   justify-content: space-between;
   align-items: center;
   background: #404a32;
-  padding: 12px 24px;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .navbar-left,
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
 }
 
 .logo {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: bold;
-  color: white;
+  color: #fff;
   text-decoration: none;
+  letter-spacing: 1px;
 }
 
 .nav-link {
-  color: white;
+  color: #fff;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  font-size: 21px;
+  margin-left: 30px;
 }
 
 .nav-link:hover {
-  text-decoration: underline;
+  color: #d4a017;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .navbar-search {
-  padding: 6px 10px;
+  padding: 8px 35px 8px 12px;
   border-radius: 6px;
   border: none;
   font-size: 14px;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.navbar-search:focus {
+  box-shadow: 0 0 0 2px #d4a017;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  font-size: 16px;
+  color: #777;
+  pointer-events: none;
+}
+
+.cart-link {
+  position: relative;
+  color: #fff;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.cart-icon {
+  font-size: 22px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #d4a017;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.3s ease;
+}
+
+.desktop-only {
+  display: flex;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #404a32;
+    padding: 20px;
+    width: 100%;
+    gap: 16px;
+    border-radius: 0 0 8px 8px;
+    animation: slideDown 0.3s ease forwards;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+  }
+
+  .mobile-menu .navbar-search {
+    width: 100%;
+    padding: 10px 40px 10px 12px;
+    font-size: 16px;
+  }
+
+  .mobile-menu .search-icon {
+    right: 16px;
+    font-size: 18px;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

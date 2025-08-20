@@ -6,7 +6,7 @@ const Banner = () => {
       <div className="banner-content">
         <h1 className="banner-title">Welcome to ClickMart</h1>
         <p className="banner-subtitle">
-          Discover amazing products at unbeatable prices!
+          Everyting you need, just a click away!
         </p>
         <a href="#products" className="banner-btn">
           Shop Now

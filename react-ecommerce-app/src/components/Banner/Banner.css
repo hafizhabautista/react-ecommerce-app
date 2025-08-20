@@ -1,32 +1,47 @@
 .banner {
-  background: linear-gradient(to right, #96ab79, #354d14);
-  color: white;
-  text-align: center;
-  padding: 60px 20px;
-  border-radius: 0 0 12px 12px;
+  position: relative;
+  background: url("../../assets/banner.png") center/cover no-repeat;
+  overflow: hidden;
+  height: 50vh;
+  min-height: 500px;
+  max-height: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 300px;
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .banner-content {
-  max-width: 900px;
-  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  text-align: center;
 }
 
 .banner-title {
-  font-size: 36px;
+  color: white;
+  font-size: 48px;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .banner-subtitle {
-  font-size: 18px;
-  margin-bottom: 20px;
+  font-size: 20px;
+  margin-bottom: 24px;
   color: #f0f0f0;
 }
 
 .banner-btn {
   display: inline-block;
-  padding: 12px 24px;
-  background: #c0ab5f;
+  padding: 14px 28px;
+  background: #d4a017;
   color: white;
   font-weight: bold;
   border-radius: 6px;
@@ -35,17 +50,40 @@
 }
 
 .banner-btn:hover {
-  background: #9e8c4c;
+  background: #af8313;
 }
 
 @media (max-width: 768px) {
   .banner-title {
     font-size: 28px;
   }
+  .banner-content {
+    text-align: center;
+  }
+
+  .banner {
+    background: url("../../assets/banner-mobile.png") center/cover no-repeat;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .banner-content {
+    text-align: center;
+  }
+
   .banner-subtitle {
     font-size: 16px;
   }
+
+  .banner-btn {
+    padding: 8px 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
   .banner {
-    padding: 40px 15px;
+    background: url("../../assets/banner-mobile.png") center/cover no-repeat;
+    justify-content: center;
+    padding: 0 20px;
   }
 }
