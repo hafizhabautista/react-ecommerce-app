@@ -1,3 +1,5 @@
+import "./CartPage.css";
+
 const CartPage = ({
   cart,
   incrementQty,
@@ -9,48 +11,28 @@ const CartPage = ({
 
   if (cart.length === 0) {
     return (
-      <div style={{ padding: 16 }}>
-        <h2>Your Cart</h2>
+      <div className="cart-page">
+        <h2 className="cart-title">Your Cart</h2>
         <p>No items yet.</p>
       </div>
     );
   }
 
   return (
-    <div style={{ padding: 16 }}>
-      <h2>Your Cart</h2>
+    <div className="cart-page">
+      <h2 className="cart-title">Your Cart</h2>
 
-      <div style={{ display: "grid", gap: 12, maxWidth: 700 }}>
+      <div className="cart-items">
         {cart.map((item) => (
-          <div
-            key={item.id}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "auto 1fr auto auto auto",
-              alignItems: "center",
-              gap: 12,
-              border: "1px solid #eee",
-              borderRadius: 8,
-              padding: 12,
-            }}
-          >
-            <img
-              src={item.thumbnail}
-              alt={item.title}
-              style={{
-                width: 60,
-                height: 60,
-                objectFit: "cover",
-                borderRadius: 6,
-              }}
-            />
+          <div key={item.id} className="cart-item">
+            <img src={item.thumbnail} alt={item.title} />
 
-            <div>
-              <div style={{ fontWeight: 600 }}>{item.title}</div>
-              <div>${item.price}</div>
+            <div className="cart-item-info">
+              <div className="cart-item-title">{item.title}</div>
+              <div className="cart-item-price">${item.price}</div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div className="cart-qty">
               <button
                 onClick={() => decrementQty(item.id)}
                 disabled={item.qty === 1}
@@ -61,29 +43,25 @@ const CartPage = ({
               <button onClick={() => incrementQty(item.id)}>+</button>
             </div>
 
-            <div style={{ minWidth: 80, textAlign: "right" }}>
+            <div className="cart-item-price">
               ${(item.price * item.qty).toFixed(2)}
             </div>
 
-            <div>
-              <button onClick={() => removeFromCart(item.id)}>Remove</button>
-            </div>
+            <button
+              className="remove-btn"
+              onClick={() => removeFromCart(item.id)}
+            >
+              Remove
+            </button>
           </div>
         ))}
       </div>
 
-      <div
-        style={{
-          marginTop: 16,
-          display: "flex",
-          justifyContent: "space-between",
-          maxWidth: 700,
-        }}
-      >
-        <button onClick={clearCart}>Clear Cart</button>
-        <div style={{ fontSize: 18, fontWeight: 700 }}>
-          Total: ${total.toFixed(2)}
-        </div>
+      <div className="cart-actions">
+        <button className="clear-btn" onClick={clearCart}>
+          Clear Cart
+        </button>
+        <div className="cart-total">Total: ${total.toFixed(2)}</div>
       </div>
     </div>
   );
