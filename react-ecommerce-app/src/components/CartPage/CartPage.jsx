@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import "./CartPage.css";
 
 const CartPage = ({
@@ -7,6 +8,7 @@ const CartPage = ({
   removeFromCart,
   clearCart,
 }) => {
+  const navigate = useNavigate();
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   if (cart.length === 0) {
@@ -62,6 +64,15 @@ const CartPage = ({
           Clear Cart
         </button>
         <div className="cart-total">Total: ${total.toFixed(2)}</div>
+      </div>
+
+      <div className="checkout-action">
+        <button
+          className="checkout-btn"
+          onClick={() => navigate("/checkout", { state: { cart, total } })}
+        >
+          Proceed to Checkout
+        </button>
       </div>
     </div>
   );
