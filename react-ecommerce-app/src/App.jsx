@@ -1,5 +1,11 @@
 import { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+} from "react-router-dom";
 
 import ProductContainer from "./components/ProductContainer/ProductContainer";
 import CartPage from "./components/CartPage/CartPage";
@@ -9,8 +15,18 @@ import Banner from "./components/Banner/Banner";
 import CategorySection from "./components/CategorySection/CategorySection";
 import Checkout from "./components/Checkout/Checkout";
 import BlogPage from "./components/BlogPage/BlogPage";
+import Footer from "./components/Footer/Footer";
+import ContactUs from "./components/ContactUs/ContactUs";
 
 import "./App.css";
+
+const FooterWrapper = () => {
+  const location = useLocation();
+
+  const hideFooter = location.pathname === "/checkout";
+
+  return !hideFooter && <Footer />;
+};
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -106,7 +122,10 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
 
         <Route path="/blog" element={<BlogPage />} />
+
+        <Route path="/contact" element={<ContactUs />} />
       </Routes>
+      <FooterWrapper />
     </Router>
   );
 }

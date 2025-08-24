@@ -18,6 +18,9 @@ const Navbar = ({ cart, searchTerm, setSearchTerm }) => {
           <Link to="/blog" className="nav-link">
             Blog
           </Link>
+          <Link to="/contact" className="nav-link">
+            Contact
+          </Link>
         </div>
       </div>
 
@@ -51,6 +54,13 @@ const Navbar = ({ cart, searchTerm, setSearchTerm }) => {
           onClick={() => setMenuOpen(false)}
         >
           Blog
+        </Link>
+        <Link
+          to="/contact"
+          className="nav-link"
+          onClick={() => setMenuOpen(false)}
+        >
+          Contact
         </Link>
 
         <div className="search-container">
