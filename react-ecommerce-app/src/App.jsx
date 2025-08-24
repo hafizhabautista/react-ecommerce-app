@@ -8,6 +8,8 @@ import Navbar from "./components/Navbar/Navbar";
 import Banner from "./components/Banner/Banner";
 import CategorySection from "./components/CategorySection/CategorySection";
 import Checkout from "./components/Checkout/Checkout";
+import BlogPage from "./components/BlogPage/BlogPage";
+
 import "./App.css";
 
 function App() {
@@ -102,6 +104,8 @@ function App() {
         />
 
         <Route path="/checkout" element={<Checkout />} />
+
+        <Route path="/blog" element={<BlogPage />} />
       </Routes>
     </Router>
   );

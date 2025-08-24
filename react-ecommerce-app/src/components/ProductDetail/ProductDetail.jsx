@@ -29,8 +29,24 @@ const ProductDetail = ({ addToCart }) => {
       thumbnail: product.thumbnail,
     });
 
-    // Show success toast notification
     toast.success(`${product.title} added to cart!`);
+  };
+
+  const handleBuyNow = () => {
+    navigate("/checkout", {
+      state: {
+        cart: [
+          {
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            thumbnail: product.thumbnail,
+            qty: 1,
+          },
+        ],
+        total: product.price,
+      },
+    });
   };
 
   if (loading) {
@@ -132,55 +148,60 @@ const ProductDetail = ({ addToCart }) => {
 
           <p className="product-detail-description">{product.description}</p>
 
-          <div className="product-detail-specs">
-            <h3>Specifications</h3>
-            <div className="specs-grid">
-              {product.weight && (
-                <div className="spec-item">
-                  <span className="spec-label">Weight:</span>
-                  <span className="spec-value">{product.weight}</span>
-                </div>
-              )}
-              {product.dimensions && (
-                <>
+          {product.weight ||
+          product.dimensions ||
+          product.warrantyInformation ||
+          product.shippingInformation ? (
+            <div className="product-detail-specs">
+              <h3>Specifications</h3>
+              <div className="specs-grid">
+                {product.weight && (
                   <div className="spec-item">
-                    <span className="spec-label">Height:</span>
+                    <span className="spec-label">Weight:</span>
+                    <span className="spec-value">{product.weight}</span>
+                  </div>
+                )}
+                {product.dimensions && (
+                  <>
+                    <div className="spec-item">
+                      <span className="spec-label">Height:</span>
+                      <span className="spec-value">
+                        {product.dimensions.height}
+                      </span>
+                    </div>
+                    <div className="spec-item">
+                      <span className="spec-label">Width:</span>
+                      <span className="spec-value">
+                        {product.dimensions.width}
+                      </span>
+                    </div>
+                    <div className="spec-item">
+                      <span className="spec-label">Depth:</span>
+                      <span className="spec-value">
+                        {product.dimensions.depth}
+                      </span>
+                    </div>
+                  </>
+                )}
+                {product.warrantyInformation && (
+                  <div className="spec-item">
+                    <span className="spec-label">Warranty:</span>
                     <span className="spec-value">
-                      {product.dimensions.height}
+                      {product.warrantyInformation}
                     </span>
                   </div>
+                )}
+                {product.shippingInformation && (
                   <div className="spec-item">
-                    <span className="spec-label">Width:</span>
+                    <span className="spec-label">Shipping:</span>
                     <span className="spec-value">
-                      {product.dimensions.width}
+                      {product.shippingInformation}
                     </span>
                   </div>
-                  <div className="spec-item">
-                    <span className="spec-label">Depth:</span>
-                    <span className="spec-value">
-                      {product.dimensions.depth}
-                    </span>
-                  </div>
-                </>
-              )}
-              {product.warrantyInformation && (
-                <div className="spec-item">
-                  <span className="spec-label">Warranty:</span>
-                  <span className="spec-value">
-                    {product.warrantyInformation}
-                  </span>
-                </div>
-              )}
-              {product.shippingInformation && (
-                <div className="spec-item">
-                  <span className="spec-label">Shipping:</span>
-                  <span className="spec-value">
-                    {product.shippingInformation}
-                  </span>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-          </div>
+          ) : null}
 
           <div className="product-detail-actions">
             <button
@@ -190,7 +211,13 @@ const ProductDetail = ({ addToCart }) => {
             >
               {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
             </button>
-            <button className="buy-now-btn">Buy Now</button>
+            <button
+              onClick={handleBuyNow}
+              disabled={product.stock === 0}
+              className="buy-now-btn"
+            >
+              {product.stock > 0 ? "Buy Now" : "Out of Stock"}
+            </button>
           </div>
         </div>
       </div>
